@@ -1,0 +1,71 @@
+.admin-navbar {
+  background: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.admin-navbar-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e2a3a;
+}
+
+.admin-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-navbar-right input {
+  width: 220px;
+  padding: 9px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+  color: #1e2a3a;
+}
+
+.admin-navbar-right input::placeholder {
+  color: #9ca3af;
+}
+
+.admin-navbar-right input:focus {
+  border-color: #3b6ce7;
+}
+
+.admin-profile {
+  background: #3b6ce7;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+
+/* Dark Mode */
+[data-theme="dark"] .admin-navbar {
+  background: #1e2433;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .admin-navbar-title h2 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .admin-navbar-right input {
+  background: #161b26;
+  border-color: #2e3a4a;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .admin-navbar-right input::placeholder {
+  color: #64748b;
+}

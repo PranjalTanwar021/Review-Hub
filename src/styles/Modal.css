@@ -1,0 +1,204 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.2s ease;
+}
+
+.modal-large {
+  max-width: 720px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e2a3a;
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #1e2a3a;
+}
+
+.modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+/* Code Diff Styles */
+.diff-container {
+  background: #1e1e2e;
+  border-radius: 10px;
+  padding: 16px;
+  font-family: 'Fira Code', 'Cascadia Code', ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.diff-line {
+  display: flex;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.diff-added {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.diff-removed {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.diff-line:not(.diff-added):not(.diff-removed) {
+  color: #d1d5db;
+}
+
+.diff-line-number {
+  width: 32px;
+  text-align: right;
+  margin-right: 16px;
+  color: #6b7280;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.diff-line-content {
+  white-space: pre;
+}
+
+/* Guide Styles */
+.guide-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.guide-step:hover {
+  background: #eef2ff;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  background: #3b6ce7;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+  padding-top: 4px;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .modal-content {
+  background: #1e2433;
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom-color: #2e3a4a;
+}
+
+[data-theme="dark"] .modal-header h2 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .modal-subtitle {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .modal-close {
+  color: #64748b;
+}
+
+[data-theme="dark"] .modal-close:hover {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .guide-step {
+  background: #161b26;
+}
+
+[data-theme="dark"] .guide-step:hover {
+  background: #1a2236;
+}
+
+[data-theme="dark"] .step-text {
+  color: #cbd5e1;
+}
