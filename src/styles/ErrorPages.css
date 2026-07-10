@@ -1,0 +1,126 @@
+/* Error Page Container */
+.error-page-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f4f8;
+}
+
+.error-page {
+  text-align: center;
+  padding: 60px 40px;
+  max-width: 450px;
+}
+
+.error-code {
+  font-size: 96px;
+  font-weight: 800;
+  color: #1e2a3a;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.error-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.error-page h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e2a3a;
+  margin: 0 0 12px;
+}
+
+.error-page p {
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0 0 28px;
+  line-height: 1.5;
+}
+
+.error-btn {
+  padding: 12px 24px;
+  background: #1e2a3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.error-btn:hover {
+  background: #0f172a;
+}
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.error-btn-secondary {
+  padding: 12px 24px;
+  background: white;
+  color: #1e2a3a;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.error-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #d1d5db;
+}
+
+/* Network Status Overlay */
+.error-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 25, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.error-overlay .error-page h1 {
+  color: #f1f5f9;
+}
+
+.error-overlay .error-page p {
+  color: #94a3b8;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .error-page-container {
+  background: #0f1219;
+}
+
+[data-theme="dark"] .error-code {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .error-page h1 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .error-page p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .error-btn-secondary {
+  background: #1e2433;
+  color: #f1f5f9;
+  border-color: #2e3a4a;
+}
+
+[data-theme="dark"] .error-btn-secondary:hover {
+  background: #2e3a4a;
+}

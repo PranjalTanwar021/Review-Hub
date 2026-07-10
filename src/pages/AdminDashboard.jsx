@@ -26,7 +26,7 @@ function generateSuggestions() {
       } catch (err) {
         reject(err);
       }
-    }, 1200);
+    }, 3000);
   });
 }
 
@@ -41,7 +41,7 @@ function ConfidenceBar({ value }) {
           style={{ width: `${value}%` }}
         />
       </div>
-      <span className="confidence-text">{value}%</span>
+      <span className={`confidence-text ${colorClass}-text`}>{value}%</span>
     </div>
   );
 }
@@ -52,6 +52,10 @@ function SuggestionCard({ suggestion, onApprove, onReject }) {
 
   return (
     <div className="suggestion-card">
+      <div className="confidence-row">
+        <span className="confidence-label">Confidence:</span>
+        <ConfidenceBar value={suggestion.confidence} />
+      </div>
       <div className="suggestion-header">
         <h3 className="suggestion-title">{suggestion.title}</h3>
         <div className="badge-row">
@@ -71,10 +75,6 @@ function SuggestionCard({ suggestion, onApprove, onReject }) {
         <span className="meta-item">
           <Folder size={14} className="folder-icon" />
           {suggestion.file}
-        </span>
-        <span className="meta-divider">·</span>
-        <span className="meta-item">
-          Confidence: <ConfidenceBar value={suggestion.confidence} />
         </span>
       </div>
 
@@ -141,6 +141,8 @@ export default function AdminDashboard() {
   const filtered =
     filter === "all" ? suggestions : suggestions.filter((s) => s.status === filter);
 
+  const sortedFiltered = [...filtered].sort((a, b) => b.confidence - a.confidence);
+
   const setStatus = (id, status) =>
     setSuggestions((list) => list.map((s) => (s.id === id ? { ...s, status } : s)));
 
@@ -176,6 +178,16 @@ export default function AdminDashboard() {
         </button>
       </div>
 
+      {generating ? (
+        <div className="generating-overlay">
+          <div className="generating-content">
+            <div className="generating-spinner"></div>
+            <h3>Generating Suggestions</h3>
+            <p>Analyzing storefront data and generating AI-powered recommendations...</p>
+          </div>
+        </div>
+      ) : (
+      <>
       <div className="admin-stats-grid">
         {statCards.map((card) => (
           <DashboardCard
@@ -202,10 +214,10 @@ export default function AdminDashboard() {
       </div>
 
       <div className="cards-list">
-        {filtered.length === 0 ? (
+        {sortedFiltered.length === 0 ? (
           <div className="empty-state">No suggestions in this view.</div>
         ) : (
-          filtered.map((s) => (
+          sortedFiltered.map((s) => (
             <SuggestionCard
               key={s.id}
               suggestion={s}
@@ -215,6 +227,8 @@ export default function AdminDashboard() {
           ))
         )}
       </div>
+      </>
+      )}
 
       <Toast message={toast?.message} type={toast?.type} />
     </DashboardLayout>
